@@ -1,0 +1,26 @@
+@{
+    ViewData["Title"] = "Hakkımızda";
+}
+
+<div class="row">
+    <div class="col-lg-8 mx-auto">
+        <h1 class="mb-4">Hakkımızda</h1>
+        <p class="lead">
+            Öğrenci Yurdu Sosyal Sorumluluk Projesi, yurtlarımızda kalan öğrencilerin eğitim, barınma ve sosyal ihtiyaçlarına destek olmak amacıyla hayata geçirilmiş bir dayanışma hareketidir.
+        </p>
+        <hr class="my-4" />
+        <h2 class="h4 mb-3">Misyonumuz</h2>
+        <p>
+            Bağışçılar ve gönüllüler aracılığıyla öğrencilerimize kitap, kırtasiye, gıda ve maddi destek sağlamak; gönüllü eğitim ve etkinliklerle onların gelişimine katkıda bulunmak.
+        </p>
+        <h2 class="h4 mb-3 mt-4">Nasıl Destek Olabilirsiniz?</h2>
+        <ul>
+            <li><strong>Bağış:</strong> Nakit veya ayni (kitap, kırtasiye, gıda, giysi) bağışında bulunabilirsiniz.</li>
+            <li><strong>Gönüllülük:</strong> Ders desteği, etkinlik organizasyonu veya koordinasyon alanında gönüllü olabilirsiniz.</li>
+        </ul>
+        <p class="mt-4">
+            <a asp-controller="Bagis" asp-action="Index" class="btn btn-primary me-2">Bağış Yap</a>
+            <a asp-controller="Gonullu" asp-action="Index" class="btn btn-outline-primary">Gönüllü Ol</a>
+        </p>
+    </div>
+</div>

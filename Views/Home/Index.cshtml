@@ -1,0 +1,50 @@
+@{
+    ViewData["Title"] = "Ana Sayfa";
+}
+
+<section class="hero-section py-5 mb-5 rounded-3">
+    <div class="container py-4">
+        <h1 class="display-4 fw-bold mb-3">Öğrenci Yurdu Sosyal Sorumluluk Projesi</h1>
+        <p class="lead mb-4">
+            Yurtlarımızdaki öğrencilere destek olmak için bağış yapın veya gönüllü olun. Birlikte daha güçlüyüz.
+        </p>
+        <div class="d-flex flex-wrap gap-3 justify-content-center">
+            <a asp-controller="Bagis" asp-action="Index" class="btn btn-primary btn-lg px-4">Bağış Yap</a>
+            <a asp-controller="Gonullu" asp-action="Index" class="btn btn-outline-light btn-lg px-4">Gönüllü Ol</a>
+            <a asp-controller="Home" asp-action="Hakkimizda" class="btn btn-outline-light btn-lg px-4">Hakkımızda</a>
+        </div>
+    </div>
+</section>
+
+<div class="row g-4 mb-5">
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm border-0">
+            <div class="card-body text-center p-4">
+                <div class="display-6 text-primary mb-2">📚</div>
+                <h3 class="h5">Bağış</h3>
+                <p class="text-muted small mb-0">Nakit, kitap, kırtasiye veya gıda bağışı ile öğrencilerimize destek olun.</p>
+                <a asp-controller="Bagis" asp-action="Index" class="btn btn-outline-primary btn-sm mt-3">Bağış Yap</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm border-0">
+            <div class="card-body text-center p-4">
+                <div class="display-6 text-primary mb-2">🤝</div>
+                <h3 class="h5">Gönüllü Ol</h3>
+                <p class="text-muted small mb-0">Eğitim, etkinlik veya koordinasyon alanında gönüllü olarak katılın.</p>
+                <a asp-controller="Gonullu" asp-action="Index" class="btn btn-outline-primary btn-sm mt-3">Başvur</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm border-0">
+            <div class="card-body text-center p-4">
+                <div class="display-6 text-primary mb-2">ℹ️</div>
+                <h3 class="h5">Hakkımızda</h3>
+                <p class="text-muted small mb-0">Projemizin amacı ve nasıl destek olabileceğinizi öğrenin.</p>
+                <a asp-controller="Home" asp-action="Hakkimizda" class="btn btn-outline-primary btn-sm mt-3">Detay</a>
+            </div>
+        </div>
+    </div>
+</div>

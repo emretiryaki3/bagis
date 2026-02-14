@@ -1,0 +1,68 @@
+@model BagisYurdu.Models.BagisViewModel
+@{
+    ViewData["Title"] = "Bağış Yap";
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <h1 class="mb-4">Bağış Yap</h1>
+        <p class="lead text-muted mb-4">
+            Öğrenci yurdumuzdaki gençlere destek olmak için bağış formunu doldurun. Nakit veya ayni bağış seçeneklerimiz bulunmaktadır.
+        </p>
+
+        <form asp-action="Index" method="post" class="card shadow-sm p-4">
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label asp-for="AdSoyad" class="form-label"></label>
+                    <input asp-for="AdSoyad" class="form-control" placeholder="Adınız Soyadınız" />
+                    <span asp-validation-for="AdSoyad" class="text-danger"></span>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="Email" class="form-label"></label>
+                    <input asp-for="Email" class="form-control" type="email" placeholder="ornek@email.com" />
+                    <span asp-validation-for="Email" class="text-danger"></span>
+                </div>
+                <div class="col-12">
+                    <label asp-for="Telefon" class="form-label"></label>
+                    <input asp-for="Telefon" class="form-control" placeholder="05XX XXX XX XX" />
+                    <span asp-validation-for="Telefon" class="text-danger"></span>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="BagisTuru" class="form-label"></label>
+                    <select asp-for="BagisTuru" asp-items="Html.GetEnumSelectList<BagisTuru>()" class="form-select">
+                        <option value="">-- Seçiniz --</option>
+                    </select>
+                    <span asp-validation-for="BagisTuru" class="text-danger"></span>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="Tutar" class="form-label"></label>
+                    <input asp-for="Tutar" class="form-control" type="number" min="1" step="1" placeholder="Nakit için TL" />
+                    <span asp-validation-for="Tutar" class="text-danger"></span>
+                    <small class="text-muted">Sadece nakit bağış için doldurunuz.</small>
+                </div>
+                <div class="col-12">
+                    <label asp-for="Aciklama" class="form-label"></label>
+                    <textarea asp-for="Aciklama" class="form-control" rows="3" placeholder="Varsa notunuz..."></textarea>
+                    <span asp-validation-for="Aciklama" class="text-danger"></span>
+                </div>
+                <div class="col-12">
+                    <div class="form-check">
+                        <input asp-for="KvkkKabul" class="form-check-input" />
+                        <label asp-for="KvkkKabul" class="form-check-label"></label>
+                        <span asp-validation-for="KvkkKabul" class="text-danger d-block"></span>
+                    </div>
+                </div>
+                <div class="col-12">
+                    <button type="submit" class="btn btn-primary btn-lg">Bağış Talebini Gönder</button>
+                    <a asp-controller="Home" asp-action="Index" class="btn btn-outline-secondary btn-lg ms-2">İptal</a>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
